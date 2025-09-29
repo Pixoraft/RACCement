@@ -14,10 +14,12 @@ export default function Navigation() {
     <nav className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3" data-testid="logo-section">
-            <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
-              <span className="text-2xl font-bold text-primary-foreground">R</span>
-            </div>
+          <div className="flex items-center space-x-4" data-testid="logo-section">
+            <img 
+              src="/src/assets/logo.jpeg" 
+              alt="RAC Logo" 
+              className="h-14 w-14 object-cover rounded-xl shadow-md"
+            />
             <div>
               <div className="text-xl font-bold text-foreground">RAC</div>
               <div className="text-xs text-muted-foreground">Concrete Products</div>

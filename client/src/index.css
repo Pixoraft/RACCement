@@ -4,24 +4,24 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 99%);
-  --foreground: hsl(215, 25%, 12%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(215, 25%, 12%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(215, 25%, 12%);
-  --primary: hsl(215, 28%, 17%);
-  --primary-foreground: hsl(0, 0%, 98%);
-  --secondary: hsl(220, 14%, 96%);
-  --secondary-foreground: hsl(215, 25%, 12%);
-  --muted: hsl(220, 14%, 96%);
-  --muted-foreground: hsl(215, 16%, 47%);
-  --accent: hsl(25, 95%, 53%);
-  --accent-foreground: hsl(0, 0%, 98%);
+  --background: hsl(35, 45%, 98%);
+  --foreground: hsl(35, 25%, 15%);
+  --card: hsl(35, 40%, 99%);
+  --card-foreground: hsl(35, 25%, 15%);
+  --popover: hsl(35, 40%, 99%);
+  --popover-foreground: hsl(35, 25%, 15%);
+  --primary: hsl(35, 30%, 25%);
+  --primary-foreground: hsl(35, 45%, 98%);
+  --secondary: hsl(35, 35%, 93%);
+  --secondary-foreground: hsl(35, 25%, 15%);
+  --muted: hsl(35, 25%, 90%);
+  --muted-foreground: hsl(35, 15%, 40%);
+  --accent: hsl(40, 75%, 65%);
+  --accent-foreground: hsl(35, 25%, 15%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(210, 40%, 98%);
-  --border: hsl(220, 13%, 91%);
-  --input: hsl(220, 13%, 98%);
+  --border: hsl(35, 20%, 85%);
+  --input: hsl(35, 35%, 97%);
   --ring: hsl(215, 28%, 17%);
   --chart-1: hsl(215, 28%, 17%);
   --chart-2: hsl(159, 100%, 36%);
@@ -53,24 +53,24 @@
 }
 
 .dark {
-  --background: hsl(215, 25%, 12%);
-  --foreground: hsl(0, 0%, 98%);
-  --card: hsl(215, 20%, 16%);
-  --card-foreground: hsl(0, 0%, 98%);
-  --popover: hsl(215, 25%, 12%);
-  --popover-foreground: hsl(0, 0%, 98%);
-  --primary: hsl(0, 0%, 90%);
-  --primary-foreground: hsl(215, 25%, 12%);
-  --secondary: hsl(215, 20%, 16%);
-  --secondary-foreground: hsl(0, 0%, 98%);
-  --muted: hsl(215, 20%, 16%);
-  --muted-foreground: hsl(215, 15%, 65%);
-  --accent: hsl(25, 95%, 53%);
-  --accent-foreground: hsl(0, 0%, 98%);
+  --background: hsl(35, 25%, 8%);
+  --foreground: hsl(35, 40%, 95%);
+  --card: hsl(35, 20%, 12%);
+  --card-foreground: hsl(35, 40%, 95%);
+  --popover: hsl(35, 25%, 8%);
+  --popover-foreground: hsl(35, 40%, 95%);
+  --primary: hsl(40, 75%, 75%);
+  --primary-foreground: hsl(35, 25%, 8%);
+  --secondary: hsl(35, 20%, 12%);
+  --secondary-foreground: hsl(35, 40%, 95%);
+  --muted: hsl(35, 15%, 15%);
+  --muted-foreground: hsl(35, 20%, 65%);
+  --accent: hsl(40, 70%, 60%);
+  --accent-foreground: hsl(35, 25%, 8%);
   --destructive: hsl(0, 63%, 31%);
   --destructive-foreground: hsl(0, 0%, 98%);
-  --border: hsl(215, 20%, 16%);
-  --input: hsl(215, 20%, 18%);
+  --border: hsl(35, 15%, 18%);
+  --input: hsl(35, 20%, 15%);
   --ring: hsl(0, 0%, 90%);
   --chart-1: hsl(0, 0%, 90%);
   --chart-2: hsl(159, 100%, 36%);
@@ -103,7 +103,7 @@
 
 @layer utilities {
   .hero-gradient {
-    background: linear-gradient(135deg, hsl(215, 28%, 17%) 0%, hsl(215, 25%, 12%) 100%);
+    background: linear-gradient(135deg, hsl(35, 30%, 25%) 0%, hsl(35, 25%, 20%) 100%);
   }
 
   .service-card {
@@ -121,7 +121,7 @@
   }
 
   .iso-badge {
-    background: linear-gradient(135deg, hsl(25, 95%, 53%) 0%, hsl(20, 90%, 48%) 100%);
+    background: linear-gradient(135deg, hsl(40, 75%, 65%) 0%, hsl(40, 70%, 60%) 100%);
     color: hsl(var(--accent-foreground));
   }
 
