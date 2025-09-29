@@ -117,98 +117,100 @@ export default function HeroSection() {
       {/* Content */}
       <div className="container mx-auto px-6 relative z-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="animate-fade-in">
-            <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-2xl content-fade-scale min-h-[700px] flex flex-col justify-between">
-              <div className="flex items-center space-x-3 mb-6">
-                <Badge className="iso-badge px-4 py-2 text-sm font-semibold bg-accent/90 text-accent-foreground border-0" data-testid="badge-iso-certified">
-                  ISO 9001:2015 & ISO 14001:2015 Certified
-                </Badge>
-              </div>
-              <div className="flex-1">
-                <h1 
-                  className="text-4xl lg:text-5xl font-serif font-bold text-foreground mb-6 leading-tight transition-all duration-700 ease-in-out min-h-[120px] flex items-center" 
-                  data-testid="text-hero-title"
-                  key={`title-${current}`}
-                >
-                  <span>
-                    {currentContent.title}{" "}
-                    <span className="text-accent italic">{currentContent.highlight}</span>
-                  </span>
-                </h1>
-                <p 
-                  className="text-lg lg:text-xl text-muted-foreground mb-8 leading-relaxed transition-all duration-700 ease-in-out min-h-[100px]" 
-                  data-testid="text-hero-description"
-                  key={`description-${current}`}
-                >
-                  {currentContent.description}
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <Button
-                  onClick={navigateToContact}
-                  data-testid="button-get-quote"
-                  size="lg"
-                  className="bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-3 text-base shadow-lg"
-                >
-                  <Phone className="mr-2 h-5 w-5" />
-                  Get Quote Now
-                </Button>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  data-testid="button-watch-story"
-                  className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 text-base"
-                >
-                  <Play className="mr-2 h-5 w-5" />
-                  Watch Our Story
-                </Button>
-              </div>
-              <div className="grid grid-cols-3 gap-4 pt-8 border-t border-border">
-                <div className="text-center" data-testid="stat-experience">
-                  <div className="text-3xl font-bold text-accent">35+</div>
-                  <div className="text-muted-foreground text-sm">Years Experience</div>
+          <div className="animate-fade-in lg:col-span-2">
+            <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-2xl content-fade-scale min-h-[700px] flex flex-col lg:flex-row gap-8 justify-between">
+              {/* Left Content Section */}
+              <div className="flex-1 lg:w-1/2">
+                <div className="flex items-center space-x-3 mb-6">
+                  <Badge className="iso-badge px-4 py-2 text-sm font-semibold bg-accent/90 text-accent-foreground border-0" data-testid="badge-iso-certified">
+                    ISO 9001:2015 & ISO 14001:2015 Certified
+                  </Badge>
                 </div>
-                <div className="text-center" data-testid="stat-quality">
-                  <div className="text-3xl font-bold text-accent">100%</div>
-                  <div className="text-muted-foreground text-sm">Quality Assured</div>
+                <div className="flex-1">
+                  <h1 
+                    className="text-3xl lg:text-4xl font-serif font-bold text-foreground mb-6 leading-tight transition-all duration-700 ease-in-out min-h-[120px] flex items-center" 
+                    data-testid="text-hero-title"
+                    key={`title-${current}`}
+                  >
+                    <span>
+                      {currentContent.title}{" "}
+                      <span className="text-accent italic">{currentContent.highlight}</span>
+                    </span>
+                  </h1>
+                  <p 
+                    className="text-base lg:text-lg text-muted-foreground mb-8 leading-relaxed transition-all duration-700 ease-in-out min-h-[100px]" 
+                    data-testid="text-hero-description"
+                    key={`description-${current}`}
+                  >
+                    {currentContent.description}
+                  </p>
                 </div>
-                <div className="text-center" data-testid="stat-support">
-                  <div className="text-3xl font-bold text-accent">ISO</div>
-                  <div className="text-muted-foreground text-sm">Certified</div>
+                <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                  <Button
+                    onClick={navigateToContact}
+                    data-testid="button-get-quote"
+                    size="lg"
+                    className="bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-3 text-base shadow-lg"
+                  >
+                    <Phone className="mr-2 h-5 w-5" />
+                    Get Quote Now
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    data-testid="button-watch-story"
+                    className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 text-base"
+                  >
+                    <Play className="mr-2 h-5 w-5" />
+                    Watch Our Story
+                  </Button>
+                </div>
+                <div className="grid grid-cols-3 gap-4 pt-8 border-t border-border">
+                  <div className="text-center" data-testid="stat-experience">
+                    <div className="text-3xl font-bold text-accent">35+</div>
+                    <div className="text-muted-foreground text-sm">Years Experience</div>
+                  </div>
+                  <div className="text-center" data-testid="stat-quality">
+                    <div className="text-3xl font-bold text-accent">100%</div>
+                    <div className="text-muted-foreground text-sm">Quality Assured</div>
+                  </div>
+                  <div className="text-center" data-testid="stat-support">
+                    <div className="text-3xl font-bold text-accent">ISO</div>
+                    <div className="text-muted-foreground text-sm">Certified</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          {/* Premium right side image that syncs with background */}
-          <div className="animate-fade-in hidden lg:block">
-            <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-6 shadow-2xl content-fade-scale">
-              <div className="relative">
-                <img
-                  src={images[current - 1] || images[0]}
-                  alt={`Construction showcase ${current}`}
-                  data-testid={`img-hero-right-${current}`}
-                  className="rounded-2xl shadow-lg w-full h-96 object-cover transition-all duration-700 ease-in-out"
-                  key={`right-image-${current}`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-2xl"></div>
-                
-                {/* Premium overlay with slide number */}
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="bg-white/90 backdrop-blur-sm rounded-xl p-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-semibold text-foreground">
-                        Project Showcase
-                      </span>
-                      <span className="text-xs bg-accent text-accent-foreground px-2 py-1 rounded-full">
-                        {current} / {count}
-                      </span>
+              {/* Right Image Section - Inside the same white box */}
+              <div className="lg:w-1/2 flex items-center">
+                <div className="relative w-full">
+                  <img
+                    src={images[current - 1] || images[0]}
+                    alt={`Construction showcase ${current}`}
+                    data-testid={`img-hero-right-${current}`}
+                    className="rounded-2xl shadow-lg w-full h-80 lg:h-96 object-cover transition-all duration-700 ease-in-out"
+                    key={`right-image-${current}`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-2xl"></div>
+                  
+                  {/* Premium overlay with slide number */}
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <div className="bg-white/90 backdrop-blur-sm rounded-xl p-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-semibold text-foreground">
+                          Project Showcase
+                        </span>
+                        <span className="text-xs bg-accent text-accent-foreground px-2 py-1 rounded-full">
+                          {current} / {count}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
         </div>
       </div>
 
