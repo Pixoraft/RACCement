@@ -21,8 +21,8 @@ export default function Navigation() {
               className="h-14 w-14 object-cover rounded-xl shadow-md"
             />
             <div>
-              <div className="text-xl font-bold text-foreground">RAC</div>
-              <div className="text-xs text-muted-foreground">Concrete Products</div>
+              <div className="text-2xl font-serif font-bold text-foreground">RAC</div>
+              <div className="text-xs tracking-wider text-muted-foreground">CONCRETE PRODUCTS</div>
             </div>
           </div>
           

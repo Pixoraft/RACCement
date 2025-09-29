@@ -20,9 +20,9 @@ export default function HeroSection() {
                 ISO 9001:2015 & ISO 14001:2015 Certified
               </Badge>
             </div>
-            <h1 className="text-5xl lg:text-7xl font-black text-white mb-6 leading-tight" data-testid="text-hero-title">
+            <h1 className="text-5xl lg:text-7xl font-serif font-bold text-white mb-6 leading-tight tracking-wide" data-testid="text-hero-title">
               Setting The Standard In{" "}
-              <span className="text-accent">Concrete Excellence</span>
+              <span className="text-accent italic">Concrete Excellence</span>
             </h1>
             <p className="text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-hero-description">
               Rajiv Aggarwal & Co. - With over 35 years of unwavering commitment to quality, craftsmanship, and client satisfaction, we transform ideas into remarkable structures using cutting-edge German technology and premium quality materials. We build your dreams into reality for the long haul.
