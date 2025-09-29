@@ -1,14 +1,12 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "wouter";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [location] = useLocation();
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const closeMenu = () => {
     setIsMenuOpen(false);
   };
 
@@ -27,41 +25,51 @@ export default function Navigation() {
           </div>
           
           <div className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection("home")}
+            <Link
+              href="/"
               data-testid="nav-link-home"
-              className="text-foreground hover:text-primary transition-colors font-medium"
+              className={`text-foreground hover:text-primary transition-colors font-medium ${
+                location === "/" ? "text-primary" : ""
+              }`}
             >
               Home
-            </button>
-            <button
-              onClick={() => scrollToSection("about")}
+            </Link>
+            <Link
+              href="/about"
               data-testid="nav-link-about"
-              className="text-foreground hover:text-primary transition-colors font-medium"
+              className={`text-foreground hover:text-primary transition-colors font-medium ${
+                location === "/about" ? "text-primary" : ""
+              }`}
             >
               About
-            </button>
-            <button
-              onClick={() => scrollToSection("services")}
+            </Link>
+            <Link
+              href="/services"
               data-testid="nav-link-services"
-              className="text-foreground hover:text-primary transition-colors font-medium"
+              className={`text-foreground hover:text-primary transition-colors font-medium ${
+                location === "/services" ? "text-primary" : ""
+              }`}
             >
               Services
-            </button>
-            <button
-              onClick={() => scrollToSection("machinery")}
+            </Link>
+            <Link
+              href="/machinery"
               data-testid="nav-link-machinery"
-              className="text-foreground hover:text-primary transition-colors font-medium"
+              className={`text-foreground hover:text-primary transition-colors font-medium ${
+                location === "/machinery" ? "text-primary" : ""
+              }`}
             >
               Machinery
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
+            </Link>
+            <Link
+              href="/contact"
               data-testid="nav-link-contact"
-              className="text-foreground hover:text-primary transition-colors font-medium"
+              className={`text-foreground hover:text-primary transition-colors font-medium ${
+                location === "/contact" ? "text-primary" : ""
+              }`}
             >
               Contact
-            </button>
+            </Link>
           </div>
           
           <div className="md:hidden">
@@ -79,41 +87,56 @@ export default function Navigation() {
         {isMenuOpen && (
           <div className="md:hidden mt-4 pb-4 border-t border-border pt-4">
             <div className="flex flex-col space-y-3">
-              <button
-                onClick={() => scrollToSection("home")}
+              <Link
+                href="/"
+                onClick={closeMenu}
                 data-testid="mobile-nav-link-home"
-                className="text-foreground hover:text-primary transition-colors font-medium text-left"
+                className={`text-foreground hover:text-primary transition-colors font-medium text-left ${
+                  location === "/" ? "text-primary" : ""
+                }`}
               >
                 Home
-              </button>
-              <button
-                onClick={() => scrollToSection("about")}
+              </Link>
+              <Link
+                href="/about"
+                onClick={closeMenu}
                 data-testid="mobile-nav-link-about"
-                className="text-foreground hover:text-primary transition-colors font-medium text-left"
+                className={`text-foreground hover:text-primary transition-colors font-medium text-left ${
+                  location === "/about" ? "text-primary" : ""
+                }`}
               >
                 About
-              </button>
-              <button
-                onClick={() => scrollToSection("services")}
+              </Link>
+              <Link
+                href="/services"
+                onClick={closeMenu}
                 data-testid="mobile-nav-link-services"
-                className="text-foreground hover:text-primary transition-colors font-medium text-left"
+                className={`text-foreground hover:text-primary transition-colors font-medium text-left ${
+                  location === "/services" ? "text-primary" : ""
+                }`}
               >
                 Services
-              </button>
-              <button
-                onClick={() => scrollToSection("machinery")}
+              </Link>
+              <Link
+                href="/machinery"
+                onClick={closeMenu}
                 data-testid="mobile-nav-link-machinery"
-                className="text-foreground hover:text-primary transition-colors font-medium text-left"
+                className={`text-foreground hover:text-primary transition-colors font-medium text-left ${
+                  location === "/machinery" ? "text-primary" : ""
+                }`}
               >
                 Machinery
-              </button>
-              <button
-                onClick={() => scrollToSection("contact")}
+              </Link>
+              <Link
+                href="/contact"
+                onClick={closeMenu}
                 data-testid="mobile-nav-link-contact"
-                className="text-foreground hover:text-primary transition-colors font-medium text-left"
+                className={`text-foreground hover:text-primary transition-colors font-medium text-left ${
+                  location === "/contact" ? "text-primary" : ""
+                }`}
               >
                 Contact
-              </button>
+              </Link>
             </div>
           </div>
         )}

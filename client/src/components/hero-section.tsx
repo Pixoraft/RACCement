@@ -1,13 +1,13 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Phone, Play } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function HeroSection() {
-  const scrollToContact = () => {
-    const element = document.getElementById("contact");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const [, setLocation] = useLocation();
+
+  const navigateToContact = () => {
+    setLocation("/contact");
   };
 
   return (
@@ -29,7 +29,7 @@ export default function HeroSection() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
-                onClick={scrollToContact}
+                onClick={navigateToContact}
                 data-testid="button-get-quote"
                 size="lg"
                 className="bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-4 text-lg"

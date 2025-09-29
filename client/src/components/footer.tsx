@@ -1,29 +1,23 @@
 import { Badge } from "@/components/ui/badge";
 import { Award } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Footer() {
   const quickLinks = [
-    { label: "Home", href: "#home" },
-    { label: "About Us", href: "#about" },
-    { label: "Our Services", href: "#services" },
-    { label: "Plant & Machinery", href: "#machinery" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
+    { label: "Our Services", href: "/services" },
+    { label: "Plant & Machinery", href: "/machinery" },
+    { label: "Contact", href: "/contact" },
   ];
 
   const services = [
-    { label: "Concrete Blocks", href: "#" },
-    { label: "Concrete Bricks", href: "#" },
-    { label: "Pavers", href: "#" },
-    { label: "Bitumen Roads", href: "#" },
-    { label: "Kerb Stones", href: "#" },
+    { label: "Concrete Blocks", href: "/services" },
+    { label: "Concrete Bricks", href: "/services" },
+    { label: "Pavers", href: "/services" },
+    { label: "Bitumen Roads", href: "/services" },
+    { label: "Kerb Stones", href: "/services" },
   ];
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId.replace("#", ""));
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
 
   return (
     <footer className="bg-foreground text-background py-16">
@@ -60,13 +54,13 @@ export default function Footer() {
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
+                  <Link
+                    href={link.href}
                     data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                     className="text-muted-foreground hover:text-primary transition-colors text-left"
                   >
                     {link.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -78,13 +72,13 @@ export default function Footer() {
             <ul className="space-y-3">
               {services.map((service, index) => (
                 <li key={index}>
-                  <a
+                  <Link
                     href={service.href}
                     data-testid={`link-service-${service.label.toLowerCase().replace(/\s+/g, '-')}`}
                     className="text-muted-foreground hover:text-accent transition-colors"
                   >
                     {service.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
