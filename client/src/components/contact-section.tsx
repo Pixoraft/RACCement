@@ -5,7 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Phone, Mail, MapPin, Clock, Send, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Phone, Mail, MapPin, Clock, Send, Facebook, Instagram, Linkedin, Youtube, Building2, Award, Users, Calendar } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function ContactSection() {
@@ -55,25 +56,33 @@ export default function ContactSection() {
     {
       icon: Phone,
       title: "Phone Numbers",
-      details: ["+91 9888599511", "+91 9988492000"],
+      details: ["+91 9888599511 (Primary)", "+91 9988492000 (Secondary)"],
+      description: "Call us for immediate assistance and project consultation",
+      action: "tel:+919888599511",
       color: "primary",
     },
     {
       icon: Mail,
       title: "Email Address",
       details: ["racconcreteproducts@gmail.com"],
+      description: "Send us your project requirements and get detailed quotes",
+      action: "mailto:racconcreteproducts@gmail.com",
       color: "accent",
     },
     {
       icon: MapPin,
-      title: "Address",
-      details: ["Vill. Baupur, Adda Mandiala,", "Jal-Hsr Road, Hosharpur-144105"],
+      title: "Our Location",
+      details: ["Vill. Baupur, Adda Mandiala,", "Jal-Hsr Road, Hosharpur-144105, Punjab"],
+      description: "Visit our manufacturing facility and experience German technology",
+      action: "#location",
       color: "green",
     },
     {
       icon: Clock,
       title: "Business Hours",
-      details: ["Mon - Sat: 9:00 AM - 6:00 PM", "Sunday: By Appointment"],
+      details: ["Monday - Saturday: 9:00 AM - 6:00 PM", "Sunday: By Appointment Only"],
+      description: "We're available for consultations and urgent requirements",
+      action: "#hours",
       color: "blue",
     },
   ];
@@ -89,13 +98,44 @@ export default function ContactSection() {
     <section id="contact" className="py-20 bg-muted/50">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
+          <Badge className="mb-4 px-4 py-2 bg-primary/10 text-primary border-primary/20" data-testid="badge-contact-intro">
+            RAC (Rajiv Aggarwal & Co.)
+          </Badge>
           <h2 className="text-4xl lg:text-6xl font-bold text-foreground mb-6" data-testid="text-contact-title">
             Get In Touch
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-contact-subtitle">
-            Ready to start your construction project? Contact our experts for a consultation and quote
+          <p className="text-xl text-muted-foreground max-w-4xl mx-auto" data-testid="text-contact-subtitle">
+            Ready to start your construction project? Contact our experts with 35+ years of experience in concrete products and German technology manufacturing for professional consultation and competitive quotes.
           </p>
         </div>
+
+        {/* Company Highlights Banner */}
+        <Card className="bg-gradient-to-r from-primary to-primary/80 text-white border-0 mb-16">
+          <CardContent className="p-8">
+            <div className="grid md:grid-cols-4 gap-6 text-center">
+              <div>
+                <Calendar className="w-12 h-12 text-accent mb-3 mx-auto" />
+                <h4 className="font-bold mb-1" data-testid="text-contact-experience">35+ Years</h4>
+                <p className="text-white/80 text-sm" data-testid="text-contact-experience-desc">Experience Since 1988</p>
+              </div>
+              <div>
+                <Award className="w-12 h-12 text-green-300 mb-3 mx-auto" />
+                <h4 className="font-bold mb-1" data-testid="text-contact-iso">ISO Certified</h4>
+                <p className="text-white/80 text-sm" data-testid="text-contact-iso-desc">9001:2015 & 14001:2015</p>
+              </div>
+              <div>
+                <Building2 className="w-12 h-12 text-blue-300 mb-3 mx-auto" />
+                <h4 className="font-bold mb-1" data-testid="text-contact-german">German Tech</h4>
+                <p className="text-white/80 text-sm" data-testid="text-contact-german-desc">Apollo Zenith ZN600</p>
+              </div>
+              <div>
+                <Users className="w-12 h-12 text-purple-300 mb-3 mx-auto" />
+                <h4 className="font-bold mb-1" data-testid="text-contact-satisfaction">100%</h4>
+                <p className="text-white/80 text-sm" data-testid="text-contact-satisfaction-desc">Client Satisfaction</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Form */}
@@ -205,57 +245,135 @@ export default function ContactSection() {
                   {contactInfo.map((info, index) => {
                     const Icon = info.icon;
                     const colorClasses = {
-                      primary: "bg-primary/10 text-primary",
-                      accent: "bg-accent/10 text-accent",
-                      green: "bg-green-100 text-green-600",
-                      blue: "bg-blue-100 text-blue-600",
+                      primary: "bg-primary/10 text-primary border-primary/20",
+                      accent: "bg-accent/10 text-accent border-accent/20",
+                      green: "bg-green-100 text-green-600 border-green-200",
+                      blue: "bg-blue-100 text-blue-600 border-blue-200",
                     };
 
                     return (
-                      <div key={index} className="flex items-start space-x-4">
-                        <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${colorClasses[info.color as keyof typeof colorClasses]}`}>
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        <div>
-                          <h4 className="font-semibold text-foreground mb-2" data-testid={`text-contact-${index}-title`}>
-                            {info.title}
-                          </h4>
-                          {info.details.map((detail, detailIndex) => (
-                            <p key={detailIndex} className="text-muted-foreground" data-testid={`text-contact-${index}-detail-${detailIndex}`}>
-                              {detail}
-                            </p>
-                          ))}
-                        </div>
-                      </div>
+                      <Card key={index} className={`border-2 hover:shadow-lg transition-all duration-300 ${colorClasses[info.color as keyof typeof colorClasses]}`}>
+                        <CardContent className="p-6">
+                          <div className="flex items-start space-x-4">
+                            <div className={`w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 ${colorClasses[info.color as keyof typeof colorClasses].replace('border-', 'bg-').replace('/20', '/10').replace('200', '100')}`}>
+                              <Icon className="w-7 h-7" />
+                            </div>
+                            <div className="flex-1">
+                              <h4 className="font-bold text-foreground mb-2" data-testid={`text-contact-${index}-title`}>
+                                {info.title}
+                              </h4>
+                              {info.details.map((detail, detailIndex) => (
+                                <p key={detailIndex} className="text-foreground font-semibold mb-1" data-testid={`text-contact-${index}-detail-${detailIndex}`}>
+                                  {detail}
+                                </p>
+                              ))}
+                              <p className="text-muted-foreground text-sm mt-2" data-testid={`text-contact-${index}-description`}>
+                                {info.description}
+                              </p>
+                              {(info.action.startsWith('tel:') || info.action.startsWith('mailto:')) && (
+                                <Button
+                                  asChild
+                                  variant="ghost"
+                                  size="sm"
+                                  className="mt-3 p-0 h-auto text-sm font-semibold hover:underline"
+                                  data-testid={`button-contact-${index}-action`}
+                                >
+                                  <a href={info.action}>
+                                    {info.action.startsWith('tel:') ? 'Call Now' : 'Send Email'}
+                                  </a>
+                                </Button>
+                              )}
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
                     );
                   })}
                 </div>
               </CardContent>
             </Card>
 
-            {/* Social Media */}
-            <Card className="bg-gradient-to-r from-primary to-primary/80 text-white border-0">
+            {/* Company Overview */}
+            <Card className="border border-border mb-8">
               <CardContent className="p-8">
-                <h3 className="text-2xl font-bold mb-6" data-testid="text-follow-us-title">Follow Us</h3>
-                <div className="flex space-x-4">
-                  {socialLinks.map((social, index) => {
-                    const Icon = social.icon;
-                    return (
-                      <a
-                        key={index}
-                        href={social.href}
-                        aria-label={social.label}
-                        data-testid={`link-social-${social.label.toLowerCase()}`}
-                        className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center hover:bg-white/30 transition-colors"
-                      >
-                        <Icon className="w-6 h-6" />
-                      </a>
-                    );
-                  })}
+                <h3 className="text-2xl font-bold text-foreground mb-6" data-testid="text-company-overview-title">
+                  About RAC (Rajiv Aggarwal & Co.)
+                </h3>
+                <div className="space-y-4 text-muted-foreground leading-relaxed">
+                  <p data-testid="text-company-overview-intro">
+                    With over 35 years of excellence in the construction industry, RAC has been pioneering concrete product manufacturing since 1988. We are Punjab's leading manufacturer of high-quality concrete blocks, bricks, pavers, and complete construction solutions.
+                  </p>
+                  <p data-testid="text-company-overview-tech">
+                    Our state-of-the-art facility features German technology including the Apollo Zenith ZN600 manufacturing system, ensuring precision, quality, and consistency in every product we deliver.
+                  </p>
+                  <p data-testid="text-company-overview-commitment">
+                    ISO 9001:2015 and ISO 14001:2015 certified, we maintain the highest standards of quality and environmental responsibility while serving residential, commercial, and industrial construction projects across the region.
+                  </p>
                 </div>
               </CardContent>
             </Card>
+
+            {/* Services Highlight */}
+            <Card className="bg-gradient-to-r from-accent to-orange-500 text-white border-0">
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-bold mb-6" data-testid="text-services-highlight-title">Our Specialties</h3>
+                <div className="grid grid-cols-2 gap-4 mb-6">
+                  <div className="space-y-2">
+                    <p className="font-semibold" data-testid="text-specialty-blocks">• Concrete Blocks</p>
+                    <p className="font-semibold" data-testid="text-specialty-bricks">• Concrete Bricks</p>
+                    <p className="font-semibold" data-testid="text-specialty-pavers">• Decorative Pavers</p>
+                  </div>
+                  <div className="space-y-2">
+                    <p className="font-semibold" data-testid="text-specialty-roads">• Bitumen Roads</p>
+                    <p className="font-semibold" data-testid="text-specialty-kerbs">• Kerb Stones & Drains</p>
+                    <p className="font-semibold" data-testid="text-specialty-walls">• Precast Boundary Walls</p>
+                  </div>
+                </div>
+                <p className="text-white/90 text-sm" data-testid="text-services-highlight-desc">
+                  All products manufactured with zero moisture, no salt, and no fly-ash for superior durability and performance.
+                </p>
+              </CardContent>
+            </Card>
           </div>
+        </div>
+
+        {/* Call to Action Footer */}
+        <div className="text-center mt-16">
+          <Card className="bg-secondary/50 border border-border">
+            <CardContent className="p-12">
+              <h3 className="text-3xl font-bold text-foreground mb-4" data-testid="text-contact-cta-title">
+                Ready to Transform Your Construction Project?
+              </h3>
+              <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto" data-testid="text-contact-cta-subtitle">
+                Join hundreds of satisfied clients who trust RAC for quality concrete products. Contact us today for professional consultation and competitive pricing.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button
+                  asChild
+                  size="lg"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 text-lg font-semibold"
+                  data-testid="button-contact-call"
+                >
+                  <a href="tel:+919888599511">
+                    <Phone className="mr-2 h-5 w-5" />
+                    Call +91 9888599511
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-4 text-lg font-semibold"
+                  data-testid="button-contact-email"
+                >
+                  <a href="mailto:racconcreteproducts@gmail.com">
+                    <Mail className="mr-2 h-5 w-5" />
+                    Send Email
+                  </a>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
