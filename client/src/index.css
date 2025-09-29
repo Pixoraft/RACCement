@@ -149,6 +149,14 @@
     animation: float 3s ease-in-out infinite;
   }
 
+  .content-slide-in {
+    animation: contentSlideIn 0.7s ease-out;
+  }
+
+  .content-fade-scale {
+    animation: contentFadeScale 0.7s ease-out;
+  }
+
   @keyframes fadeIn {
     from { 
       opacity: 0; 
@@ -177,6 +185,28 @@
     }
     50% { 
       transform: translateY(-10px); 
+    }
+  }
+
+  @keyframes contentSlideIn {
+    0% { 
+      opacity: 0; 
+      transform: translateX(-30px); 
+    }
+    100% { 
+      opacity: 1; 
+      transform: translateX(0); 
+    }
+  }
+
+  @keyframes contentFadeScale {
+    0% { 
+      opacity: 0; 
+      transform: scale(0.95); 
+    }
+    100% { 
+      opacity: 1; 
+      transform: scale(1); 
     }
   }
 }

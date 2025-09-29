@@ -9,17 +9,50 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { useState, useEffect } from "react";
-import heroImage1 from "@assets/WhatsApp Image 2025-09-27 at 8.16.49 PM_1759145162964.jpeg";
-import heroImage2 from "@assets/WhatsApp Image 2025-09-27 at 8.16.49 PM_1759161602185.jpeg";
-import heroImage3 from "@assets/WhatsApp Image 2025-09-27 at 8.16.49 PM_1759167772586.jpeg";
+import heroImage1 from "@assets/stock_images/modern_construction__bc790d9d.jpg";
+import heroImage2 from "@assets/stock_images/modern_construction__d07fa52e.jpg";
+import heroImage3 from "@assets/stock_images/modern_construction__d08d8885.jpg";
+import heroImage4 from "@assets/stock_images/modern_construction__5b9c4702.jpg";
+import heroImage5 from "@assets/stock_images/modern_construction__6e4ebac5.jpg";
 
 export default function HeroSection() {
   const [, setLocation] = useLocation();
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
+  const [isAutoplayPaused, setIsAutoplayPaused] = useState(false);
 
-  const images = [heroImage1, heroImage2, heroImage3];
+  const images = [heroImage1, heroImage2, heroImage3, heroImage4, heroImage5];
+
+  const contentVariations = [
+    {
+      title: "Setting The Standard In",
+      highlight: "Concrete Excellence",
+      description: "Rajiv Aggarwal & Co. - With over 35 years of unwavering commitment to quality, craftsmanship, and client satisfaction, we transform ideas into remarkable structures using cutting-edge German technology."
+    },
+    {
+      title: "Engineering Tomorrow's",
+      highlight: "Infrastructure Today",
+      description: "Leading the industry with innovative concrete solutions and state-of-the-art construction techniques that redefine what's possible in modern architecture."
+    },
+    {
+      title: "Building Dreams With",
+      highlight: "Precision & Excellence",
+      description: "Every project represents our dedication to superior quality and technological advancement, creating structures that stand the test of time."
+    },
+    {
+      title: "Pioneering Advanced",
+      highlight: "Construction Solutions",
+      description: "From concept to completion, we deliver exceptional results through German engineering excellence and decades of industry expertise."
+    },
+    {
+      title: "Crafting Structures That",
+      highlight: "Define The Future",
+      description: "Where innovation meets tradition - creating architectural marvels with uncompromising quality and cutting-edge technology."
+    }
+  ];
+
+  const currentContent = contentVariations[current - 1] || contentVariations[0];
 
   useEffect(() => {
     if (!carouselApi) {
@@ -35,11 +68,13 @@ export default function HeroSection() {
 
     // Autoplay functionality
     const autoplay = setInterval(() => {
-      carouselApi.scrollNext();
+      if (!isAutoplayPaused) {
+        carouselApi.scrollNext();
+      }
     }, 4000); // Auto advance every 4 seconds
 
     return () => clearInterval(autoplay);
-  }, [carouselApi]);
+  }, [carouselApi, isAutoplayPaused]);
 
   const navigateToContact = () => {
     setLocation("/contact");
@@ -83,18 +118,26 @@ export default function HeroSection() {
       <div className="container mx-auto px-6 relative z-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="animate-fade-in">
-            <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-2xl">
+            <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-2xl content-fade-scale">
               <div className="flex items-center space-x-3 mb-6">
                 <Badge className="iso-badge px-4 py-2 text-sm font-semibold bg-accent/90 text-accent-foreground border-0" data-testid="badge-iso-certified">
                   ISO 9001:2015 & ISO 14001:2015 Certified
                 </Badge>
               </div>
-              <h1 className="text-4xl lg:text-6xl font-serif font-bold text-foreground mb-6 leading-tight" data-testid="text-hero-title">
-                Setting The Standard In{" "}
-                <span className="text-accent italic">Concrete Excellence</span>
+              <h1 
+                className="text-4xl lg:text-6xl font-serif font-bold text-foreground mb-6 leading-tight transition-all duration-700 ease-in-out" 
+                data-testid="text-hero-title"
+                key={`title-${current}`}
+              >
+                {currentContent.title}{" "}
+                <span className="text-accent italic">{currentContent.highlight}</span>
               </h1>
-              <p className="text-lg lg:text-xl text-muted-foreground mb-8 leading-relaxed" data-testid="text-hero-description">
-                Rajiv Aggarwal & Co. - With over 35 years of unwavering commitment to quality, craftsmanship, and client satisfaction, we transform ideas into remarkable structures using cutting-edge German technology.
+              <p 
+                className="text-lg lg:text-xl text-muted-foreground mb-8 leading-relaxed transition-all duration-700 ease-in-out" 
+                data-testid="text-hero-description"
+                key={`description-${current}`}
+              >
+                {currentContent.description}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <Button
@@ -133,25 +176,34 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right side for additional content if needed */}
-          <div className="animate-fade-in lg:flex lg:justify-end">
-            {/* Bullets Navigation */}
-            <div className="flex justify-center lg:justify-end space-x-3" data-testid="carousel-dots">
-              {Array.from({ length: count }, (_, index) => (
-                <button
-                  key={index}
-                  className={`w-4 h-4 rounded-full transition-all duration-500 border-2 ${
-                    index + 1 === current 
-                      ? 'bg-accent border-accent scale-125 shadow-lg' 
-                      : 'bg-white/30 border-white/50 hover:bg-white/50 hover:border-white/80 hover:scale-110'
-                  }`}
-                  onClick={() => carouselApi?.scrollTo(index)}
-                  data-testid={`carousel-dot-${index}`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
+          {/* Empty space for layout balance */}
+          <div className="animate-fade-in">
           </div>
+        </div>
+      </div>
+
+      {/* Centered Bottom Navigation Dots */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30" data-testid="carousel-dots">
+        <div className="flex space-x-3">
+          {Array.from({ length: count }, (_, index) => (
+            <button
+              key={index}
+              className={`w-4 h-4 rounded-full transition-all duration-500 border-2 ${
+                index + 1 === current 
+                  ? 'bg-accent border-accent scale-125 shadow-lg' 
+                  : 'bg-white/30 border-white/50 hover:bg-white/60 hover:border-white/80 hover:scale-110'
+              }`}
+              onClick={() => {
+                carouselApi?.scrollTo(index);
+                setIsAutoplayPaused(true);
+                setTimeout(() => setIsAutoplayPaused(false), 8000); // Resume autoplay after 8 seconds
+              }}
+              onMouseEnter={() => setIsAutoplayPaused(true)}
+              onMouseLeave={() => setIsAutoplayPaused(false)}
+              data-testid={`carousel-dot-${index}`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
         </div>
       </div>
     </section>
