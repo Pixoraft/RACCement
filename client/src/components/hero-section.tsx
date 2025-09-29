@@ -2,9 +2,37 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Phone, Play } from "lucide-react";
 import { useLocation } from "wouter";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+import { useState, useEffect } from "react";
+import heroImage1 from "@assets/WhatsApp Image 2025-09-27 at 8.16.49 PM_1759145162964.jpeg";
+import heroImage2 from "@assets/WhatsApp Image 2025-09-27 at 8.16.49 PM_1759161602185.jpeg";
+import heroImage3 from "@assets/WhatsApp Image 2025-09-27 at 8.16.49 PM_1759167772586.jpeg";
 
 export default function HeroSection() {
   const [, setLocation] = useLocation();
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+  const [count, setCount] = useState(0);
+
+  const images = [heroImage1, heroImage2, heroImage3];
+
+  useEffect(() => {
+    if (!carouselApi) {
+      return;
+    }
+
+    setCount(carouselApi.scrollSnapList().length);
+    setCurrent(carouselApi.selectedScrollSnap() + 1);
+
+    carouselApi.on("select", () => {
+      setCurrent(carouselApi.selectedScrollSnap() + 1);
+    });
+  }, [carouselApi]);
 
   const navigateToContact = () => {
     setLocation("/contact");
@@ -12,7 +40,7 @@ export default function HeroSection() {
 
   return (
     <section id="home" className="pt-24 pb-16 hero-gradient min-h-screen flex items-center">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="animate-fade-in">
             <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-2xl">
@@ -66,12 +94,47 @@ export default function HeroSection() {
           </div>
           
           <div className="animate-float">
-            <img
-              src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=800"
-              alt="Modern construction site with concrete structures"
-              data-testid="img-hero-construction"
-              className="rounded-2xl shadow-2xl w-full h-auto"
-            />
+            <Carousel
+              setApi={setCarouselApi}
+              className="w-full"
+              opts={{
+                align: "start",
+                loop: true,
+              }}
+              data-testid="carousel-hero-images"
+            >
+              <CarouselContent>
+                {images.map((image, index) => (
+                  <CarouselItem key={index}>
+                    <div className="p-1">
+                      <img
+                        src={image}
+                        alt={`Hero construction image ${index + 1}`}
+                        data-testid={`img-hero-slider-${index}`}
+                        className="rounded-2xl shadow-2xl w-full h-auto object-cover"
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
+            
+            {/* Bullets Navigation */}
+            <div className="flex justify-center space-x-2 mt-6" data-testid="carousel-dots">
+              {Array.from({ length: count }, (_, index) => (
+                <button
+                  key={index}
+                  className={`w-3 h-3 rounded-full transition-colors duration-300 ${
+                    index + 1 === current 
+                      ? 'bg-accent' 
+                      : 'bg-white/50 hover:bg-white/80'
+                  }`}
+                  onClick={() => carouselApi?.scrollTo(index)}
+                  data-testid={`carousel-dot-${index}`}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
