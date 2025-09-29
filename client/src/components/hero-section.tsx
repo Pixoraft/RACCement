@@ -81,7 +81,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section id="home" className="relative pt-24 pb-16 min-h-screen flex items-center overflow-hidden">
+    <section id="home" className="relative pt-16 pb-16 min-h-screen flex items-center overflow-hidden">
       {/* Background Carousel */}
       <div className="absolute inset-0 z-0">
         <Carousel
@@ -118,27 +118,42 @@ export default function HeroSection() {
       <div className="container mx-auto px-6 relative z-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="animate-fade-in">
-            <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-2xl content-fade-scale">
+            <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-2xl content-fade-scale min-h-[700px] flex flex-col justify-between">
+              {/* Changing image inside content box */}
+              <div className="mb-6">
+                <img
+                  src={images[current - 1] || images[0]}
+                  alt={`Content showcase ${current}`}
+                  data-testid={`img-content-box-${current}`}
+                  className="w-full h-48 object-cover rounded-2xl shadow-lg transition-all duration-700 ease-in-out"
+                  key={`content-image-${current}`}
+                />
+              </div>
+              
               <div className="flex items-center space-x-3 mb-6">
                 <Badge className="iso-badge px-4 py-2 text-sm font-semibold bg-accent/90 text-accent-foreground border-0" data-testid="badge-iso-certified">
                   ISO 9001:2015 & ISO 14001:2015 Certified
                 </Badge>
               </div>
-              <h1 
-                className="text-4xl lg:text-6xl font-serif font-bold text-foreground mb-6 leading-tight transition-all duration-700 ease-in-out" 
-                data-testid="text-hero-title"
-                key={`title-${current}`}
-              >
-                {currentContent.title}{" "}
-                <span className="text-accent italic">{currentContent.highlight}</span>
-              </h1>
-              <p 
-                className="text-lg lg:text-xl text-muted-foreground mb-8 leading-relaxed transition-all duration-700 ease-in-out" 
-                data-testid="text-hero-description"
-                key={`description-${current}`}
-              >
-                {currentContent.description}
-              </p>
+              <div className="flex-1">
+                <h1 
+                  className="text-4xl lg:text-5xl font-serif font-bold text-foreground mb-6 leading-tight transition-all duration-700 ease-in-out min-h-[120px] flex items-center" 
+                  data-testid="text-hero-title"
+                  key={`title-${current}`}
+                >
+                  <span>
+                    {currentContent.title}{" "}
+                    <span className="text-accent italic">{currentContent.highlight}</span>
+                  </span>
+                </h1>
+                <p 
+                  className="text-lg lg:text-xl text-muted-foreground mb-8 leading-relaxed transition-all duration-700 ease-in-out min-h-[100px]" 
+                  data-testid="text-hero-description"
+                  key={`description-${current}`}
+                >
+                  {currentContent.description}
+                </p>
+              </div>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <Button
                   onClick={navigateToContact}
@@ -176,8 +191,18 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Empty space for layout balance */}
-          <div className="animate-fade-in">
+          {/* Right side image that syncs with background */}
+          <div className="animate-fade-in hidden lg:block">
+            <div className="relative">
+              <img
+                src={images[current - 1] || images[0]}
+                alt={`Construction showcase ${current}`}
+                data-testid={`img-hero-right-${current}`}
+                className="rounded-2xl shadow-2xl w-full h-96 object-cover transition-all duration-700 ease-in-out"
+                key={`right-image-${current}`}
+              />
+              <div className="absolute inset-0 bg-black/20 rounded-2xl"></div>
+            </div>
           </div>
         </div>
       </div>
