@@ -15,7 +15,7 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-card/98 backdrop-blur-md shadow-lg border-b border-border/40">
+    <nav className="fixed top-0 w-full z-50 bg-white/80 dark:bg-card/80 backdrop-blur-md shadow-sm border-b border-border/30">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4" data-testid="logo-section">
