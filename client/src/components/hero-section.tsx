@@ -119,17 +119,6 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="animate-fade-in">
             <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-2xl content-fade-scale min-h-[700px] flex flex-col justify-between">
-              {/* Changing image inside content box */}
-              <div className="mb-6">
-                <img
-                  src={images[current - 1] || images[0]}
-                  alt={`Content showcase ${current}`}
-                  data-testid={`img-content-box-${current}`}
-                  className="w-full h-48 object-cover rounded-2xl shadow-lg transition-all duration-700 ease-in-out"
-                  key={`content-image-${current}`}
-                />
-              </div>
-              
               <div className="flex items-center space-x-3 mb-6">
                 <Badge className="iso-badge px-4 py-2 text-sm font-semibold bg-accent/90 text-accent-foreground border-0" data-testid="badge-iso-certified">
                   ISO 9001:2015 & ISO 14001:2015 Certified
@@ -191,17 +180,33 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right side image that syncs with background */}
+          {/* Premium right side image that syncs with background */}
           <div className="animate-fade-in hidden lg:block">
-            <div className="relative">
-              <img
-                src={images[current - 1] || images[0]}
-                alt={`Construction showcase ${current}`}
-                data-testid={`img-hero-right-${current}`}
-                className="rounded-2xl shadow-2xl w-full h-96 object-cover transition-all duration-700 ease-in-out"
-                key={`right-image-${current}`}
-              />
-              <div className="absolute inset-0 bg-black/20 rounded-2xl"></div>
+            <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-6 shadow-2xl content-fade-scale">
+              <div className="relative">
+                <img
+                  src={images[current - 1] || images[0]}
+                  alt={`Construction showcase ${current}`}
+                  data-testid={`img-hero-right-${current}`}
+                  className="rounded-2xl shadow-lg w-full h-96 object-cover transition-all duration-700 ease-in-out"
+                  key={`right-image-${current}`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-2xl"></div>
+                
+                {/* Premium overlay with slide number */}
+                <div className="absolute bottom-4 left-4 right-4">
+                  <div className="bg-white/90 backdrop-blur-sm rounded-xl p-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-semibold text-foreground">
+                        Project Showcase
+                      </span>
+                      <span className="text-xs bg-accent text-accent-foreground px-2 py-1 rounded-full">
+                        {current} / {count}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
