@@ -32,6 +32,13 @@ export default function HeroSection() {
     carouselApi.on("select", () => {
       setCurrent(carouselApi.selectedScrollSnap() + 1);
     });
+
+    // Autoplay functionality
+    const autoplay = setInterval(() => {
+      carouselApi.scrollNext();
+    }, 4000); // Auto advance every 4 seconds
+
+    return () => clearInterval(autoplay);
   }, [carouselApi]);
 
   const navigateToContact = () => {
@@ -39,8 +46,41 @@ export default function HeroSection() {
   };
 
   return (
-    <section id="home" className="pt-24 pb-16 hero-gradient min-h-screen flex items-center">
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="home" className="relative pt-24 pb-16 min-h-screen flex items-center overflow-hidden">
+      {/* Background Carousel */}
+      <div className="absolute inset-0 z-0">
+        <Carousel
+          setApi={setCarouselApi}
+          className="w-full h-full"
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          data-testid="carousel-hero-background"
+        >
+          <CarouselContent className="h-full">
+            {images.map((image, index) => (
+              <CarouselItem key={index} className="h-full">
+                <div className="relative h-full">
+                  <img
+                    src={image}
+                    alt={`Hero construction background ${index + 1}`}
+                    data-testid={`img-hero-background-${index}`}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black/40"></div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </div>
+
+      {/* Diagonal Cut Effect */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-10"></div>
+
+      {/* Content */}
+      <div className="container mx-auto px-6 relative z-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="animate-fade-in">
             <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8 lg:p-12 shadow-2xl">
@@ -92,42 +132,18 @@ export default function HeroSection() {
               </div>
             </div>
           </div>
-          
-          <div className="animate-float">
-            <Carousel
-              setApi={setCarouselApi}
-              className="w-full"
-              opts={{
-                align: "start",
-                loop: true,
-              }}
-              data-testid="carousel-hero-images"
-            >
-              <CarouselContent>
-                {images.map((image, index) => (
-                  <CarouselItem key={index}>
-                    <div className="p-1">
-                      <img
-                        src={image}
-                        alt={`Hero construction image ${index + 1}`}
-                        data-testid={`img-hero-slider-${index}`}
-                        className="rounded-2xl shadow-2xl w-full h-auto object-cover"
-                      />
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-            </Carousel>
-            
+
+          {/* Right side for additional content if needed */}
+          <div className="animate-fade-in lg:flex lg:justify-end">
             {/* Bullets Navigation */}
-            <div className="flex justify-center space-x-2 mt-6" data-testid="carousel-dots">
+            <div className="flex justify-center lg:justify-end space-x-3" data-testid="carousel-dots">
               {Array.from({ length: count }, (_, index) => (
                 <button
                   key={index}
-                  className={`w-3 h-3 rounded-full transition-colors duration-300 ${
+                  className={`w-4 h-4 rounded-full transition-all duration-500 border-2 ${
                     index + 1 === current 
-                      ? 'bg-accent' 
-                      : 'bg-white/50 hover:bg-white/80'
+                      ? 'bg-accent border-accent scale-125 shadow-lg' 
+                      : 'bg-white/30 border-white/50 hover:bg-white/50 hover:border-white/80 hover:scale-110'
                   }`}
                   onClick={() => carouselApi?.scrollTo(index)}
                   data-testid={`carousel-dot-${index}`}
