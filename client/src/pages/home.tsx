@@ -1,10 +1,6 @@
 import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
-import AboutSection from "@/components/about-section";
 import WhyChooseUs from "@/components/why-choose-us";
-import ServicesSection from "@/components/services-section";
-import MachinerySection from "@/components/machinery-section";
-import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
@@ -33,11 +29,7 @@ export default function Home() {
       <Navigation />
       <main>
         <HeroSection />
-        <AboutSection />
         <WhyChooseUs />
-        <ServicesSection />
-        <MachinerySection />
-        <ContactSection />
       </main>
       <Footer />
       
