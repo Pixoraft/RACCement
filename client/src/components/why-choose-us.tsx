@@ -128,7 +128,7 @@ export default function WhyChooseUs() {
                     <div className="font-semibold" data-testid={`text-cert-${index}-title`}>
                       {cert.title}
                     </div>
-                    <div className="text-sm text-blue-200" data-testid={`text-cert-${index}-subtitle`}>
+                    <div className="text-sm text-white/80" data-testid={`text-cert-${index}-subtitle`}>
                       {cert.subtitle}
                     </div>
                   </div>

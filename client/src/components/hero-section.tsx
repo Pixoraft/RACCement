@@ -24,8 +24,8 @@ export default function HeroSection() {
               Setting The Standard In{" "}
               <span className="text-accent">Concrete Excellence</span>
             </h1>
-            <p className="text-xl text-blue-100 mb-8 leading-relaxed" data-testid="text-hero-description">
-              With over 35 years of experience in construction, we transform ideas into remarkable structures using German technology and premium quality materials.
+            <p className="text-xl text-white/90 mb-8 leading-relaxed" data-testid="text-hero-description">
+              Rajiv Aggarwal & Co. - With over 35 years of unwavering commitment to quality, craftsmanship, and client satisfaction, we transform ideas into remarkable structures using cutting-edge German technology and premium quality materials. We build your dreams into reality for the long haul.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
@@ -50,15 +50,15 @@ export default function HeroSection() {
             <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/20">
               <div className="text-center" data-testid="stat-experience">
                 <div className="text-3xl font-bold text-accent">35+</div>
-                <div className="text-blue-200 text-sm">Years Experience</div>
+                <div className="text-white/80 text-sm">Years Experience</div>
               </div>
               <div className="text-center" data-testid="stat-quality">
                 <div className="text-3xl font-bold text-accent">100%</div>
-                <div className="text-blue-200 text-sm">Quality Assured</div>
+                <div className="text-white/80 text-sm">Quality Assured</div>
               </div>
               <div className="text-center" data-testid="stat-support">
-                <div className="text-3xl font-bold text-accent">24/7</div>
-                <div className="text-blue-200 text-sm">Support</div>
+                <div className="text-3xl font-bold text-accent">ISO</div>
+                <div className="text-white/80 text-sm">Certified</div>
               </div>
             </div>
           </div>

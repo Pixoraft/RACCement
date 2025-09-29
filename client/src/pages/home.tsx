@@ -1,6 +1,9 @@
 import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
+import ServicesOverview from "@/components/services-overview";
+import CompanyHighlights from "@/components/company-highlights";
 import WhyChooseUs from "@/components/why-choose-us";
+import TrustIndicators from "@/components/trust-indicators";
 import Footer from "@/components/footer";
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
@@ -29,7 +32,10 @@ export default function Home() {
       <Navigation />
       <main>
         <HeroSection />
+        <ServicesOverview />
+        <CompanyHighlights />
         <WhyChooseUs />
+        <TrustIndicators />
       </main>
       <Footer />
       
