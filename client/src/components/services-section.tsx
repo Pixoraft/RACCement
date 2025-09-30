@@ -12,8 +12,8 @@ export default function ServicesSection() {
       icon: Building2,
       title: "Concrete Blocks",
       description: "High-strength concrete blocks manufactured with German Apollo Zenith ZN600 technology for superior construction quality and durability.",
-      image: "https://images.unsplash.com/photo-1593115057322-e94b77572f20?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
-      alt: "RAC concrete blocks for construction",
+      image: "/attached_assets/site_images/site-photo-2.jpeg",
+      alt: "RAC concrete blocks manufacturing and production",
       features: [
         "Zero Moisture - Increases paint durability",
         "High Compressive Strength - Increases building life",
@@ -28,8 +28,8 @@ export default function ServicesSection() {
       icon: Layers,
       title: "Concrete Bricks",
       description: "Premium quality concrete bricks with zero moisture, no salt, and superior compressive strength for long-lasting construction.",
-      image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
-      alt: "RAC high quality construction bricks",
+      image: "/attached_assets/site_images/site-photo-4.jpeg",
+      alt: "RAC high quality construction bricks and products",
       features: [
         "No Salt - Prevents efflorescence (shora)",
         "No Fly-Ash - Absorbs less water & increases strength",

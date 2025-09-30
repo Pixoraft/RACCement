@@ -4,6 +4,7 @@ import TrustIndicators from "@/components/trust-indicators";
 import CompanyHighlights from "@/components/company-highlights";
 import ServicesOverview from "@/components/services-overview";
 import WhyChooseUs from "@/components/why-choose-us";
+import SiteGallery from "@/components/site-gallery";
 import Footer from "@/components/footer";
 import { useEffect, useState } from "react";
 import { ArrowUp, Phone, Mail } from "lucide-react";
@@ -40,6 +41,7 @@ export default function Home() {
         <CompanyHighlights />
         <ServicesOverview />
         <WhyChooseUs />
+        <SiteGallery />
         
         {/* Premium CTA Section */}
         <section className="py-20 bg-gradient-to-br from-primary via-primary/95 to-primary/90">

@@ -22,10 +22,10 @@ export default function AboutSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
           <div>
             <img
-              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600"
-              alt="RAC construction expertise and German technology"
+              src="/attached_assets/site_images/site-photo-1.jpeg"
+              alt="RAC construction site and manufacturing facility"
               data-testid="img-about-company"
-              className="rounded-2xl shadow-lg w-full h-auto"
+              className="rounded-2xl shadow-lg w-full h-auto object-cover"
             />
           </div>
           
