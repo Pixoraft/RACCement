@@ -69,19 +69,19 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl lg:text-6xl font-bold text-foreground mb-6" data-testid="text-why-choose-title">
+    <section className="py-12 sm:py-16 lg:py-20 bg-background">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-foreground mb-4 sm:mb-6 px-2" data-testid="text-why-choose-title">
             Why Choose RAC?
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-why-choose-subtitle">
+          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto px-4" data-testid="text-why-choose-subtitle">
             Industry-leading certifications, cutting-edge technology, and unwavering commitment to quality
           </p>
         </div>
 
         {/* Benefits Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 mb-10 sm:mb-16">
           {benefits.map((benefit, index) => {
             const Icon = benefit.icon;
             const colorClasses = {
@@ -95,14 +95,14 @@ export default function WhyChooseUs() {
 
             return (
               <Card key={index} className="border border-border hover:shadow-lg transition-shadow">
-                <CardContent className="p-8">
-                  <div className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${colorClasses[benefit.color as keyof typeof colorClasses]}`}>
-                    <Icon className="w-8 h-8" />
+                <CardContent className="p-5 sm:p-6 lg:p-8">
+                  <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 ${colorClasses[benefit.color as keyof typeof colorClasses]}`}>
+                    <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
                   </div>
-                  <h3 className="text-xl font-bold text-foreground mb-4" data-testid={`text-benefit-${index}-title`}>
+                  <h3 className="text-lg sm:text-xl font-bold text-foreground mb-3 sm:mb-4" data-testid={`text-benefit-${index}-title`}>
                     {benefit.title}
                   </h3>
-                  <p className="text-muted-foreground" data-testid={`text-benefit-${index}-description`}>
+                  <p className="text-sm sm:text-base text-muted-foreground" data-testid={`text-benefit-${index}-description`}>
                     {benefit.description}
                   </p>
                 </CardContent>
@@ -113,22 +113,22 @@ export default function WhyChooseUs() {
 
         {/* Certifications Banner */}
         <Card className="bg-gradient-to-r from-primary to-primary/80 text-white border-0">
-          <CardContent className="p-8 text-center">
-            <h3 className="text-3xl font-bold mb-6" data-testid="text-certifications-title">
+          <CardContent className="p-6 sm:p-8 text-center">
+            <h3 className="text-2xl sm:text-3xl font-bold mb-5 sm:mb-6 px-2" data-testid="text-certifications-title">
               Industry Certifications & Quality
             </h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
               {certifications.map((cert, index) => {
                 const Icon = cert.icon;
                 const iconColor = cert.color === "accent" ? "text-accent" : "text-green-400";
 
                 return (
-                  <div key={index} className="bg-white/10 rounded-xl p-6">
-                    <Icon className={`${iconColor} w-12 h-12 mb-4 mx-auto`} />
-                    <div className="font-semibold" data-testid={`text-cert-${index}-title`}>
+                  <div key={index} className="bg-white/10 rounded-xl p-4 sm:p-6">
+                    <Icon className={`${iconColor} w-10 h-10 sm:w-12 sm:h-12 mb-3 sm:mb-4 mx-auto`} />
+                    <div className="font-semibold text-sm sm:text-base" data-testid={`text-cert-${index}-title`}>
                       {cert.title}
                     </div>
-                    <div className="text-sm text-white/80" data-testid={`text-cert-${index}-subtitle`}>
+                    <div className="text-xs sm:text-sm text-white/80" data-testid={`text-cert-${index}-subtitle`}>
                       {cert.subtitle}
                     </div>
                   </div>

@@ -294,9 +294,9 @@ export default function ContactSection() {
             </Card>
 
             {/* Company Overview */}
-            <Card className="border border-border mb-8">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold text-foreground mb-6" data-testid="text-company-overview-title">
+            <Card className="border border-border mb-6 sm:mb-8">
+              <CardContent className="p-5 sm:p-8">
+                <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-4 sm:mb-6" data-testid="text-company-overview-title">
                   About RAC (Rajiv Aggarwal & Co.)
                 </h3>
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -315,8 +315,8 @@ export default function ContactSection() {
 
             {/* Services Highlight */}
             <Card className="bg-gradient-to-r from-accent to-orange-500 text-white border-0">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold mb-6" data-testid="text-services-highlight-title">Our Specialties</h3>
+              <CardContent className="p-5 sm:p-8">
+                <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6" data-testid="text-services-highlight-title">Our Specialties</h3>
                 <div className="grid grid-cols-2 gap-4 mb-6">
                   <div className="space-y-2">
                     <p className="font-semibold" data-testid="text-specialty-blocks">• Concrete Blocks</p>
@@ -338,36 +338,34 @@ export default function ContactSection() {
         </div>
 
         {/* Call to Action Footer */}
-        <div className="text-center mt-16">
+        <div className="text-center mt-10 sm:mt-16">
           <Card className="bg-secondary/50 border border-border">
-            <CardContent className="p-12">
-              <h3 className="text-3xl font-bold text-foreground mb-4" data-testid="text-contact-cta-title">
+            <CardContent className="p-6 sm:p-10 lg:p-12">
+              <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-3 sm:mb-4 px-2" data-testid="text-contact-cta-title">
                 Ready to Transform Your Construction Project?
               </h3>
-              <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto" data-testid="text-contact-cta-subtitle">
+              <p className="text-base sm:text-lg lg:text-xl text-muted-foreground mb-6 sm:mb-8 max-w-3xl mx-auto px-4" data-testid="text-contact-cta-subtitle">
                 Join hundreds of satisfied clients who trust RAC for quality concrete products. Contact us today for professional consultation and competitive pricing.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
                 <Button
                   asChild
-                  size="lg"
-                  className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 text-lg font-semibold"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg font-semibold w-full sm:w-auto"
                   data-testid="button-contact-call"
                 >
                   <a href="tel:+919888599511">
-                    <Phone className="mr-2 h-5 w-5" />
+                    <Phone className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                     Call +91 9888599511
                   </a>
                 </Button>
                 <Button
                   asChild
                   variant="outline"
-                  size="lg"
-                  className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-4 text-lg font-semibold"
+                  className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-6 sm:px-8 h-12 sm:h-14 text-base sm:text-lg font-semibold w-full sm:w-auto"
                   data-testid="button-contact-email"
                 >
                   <a href="mailto:racconcreteproducts@gmail.com">
-                    <Mail className="mr-2 h-5 w-5" />
+                    <Mail className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                     Send Email
                   </a>
                 </Button>
