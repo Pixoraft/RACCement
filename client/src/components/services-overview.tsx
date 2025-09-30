@@ -61,36 +61,36 @@ export default function ServicesOverview() {
   };
 
   return (
-    <section className="py-20 bg-secondary/30">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl lg:text-6xl font-bold text-foreground mb-6" data-testid="text-services-overview-title">
+    <section className="py-12 sm:py-16 lg:py-20 bg-secondary/30">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-foreground mb-4 sm:mb-6" data-testid="text-services-overview-title">
             Complete Concrete Solutions
           </h2>
-          <p className="text-xl text-muted-foreground max-w-4xl mx-auto" data-testid="text-services-overview-subtitle">
+          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-4xl mx-auto px-4" data-testid="text-services-overview-subtitle">
             From concrete blocks and bricks to bitumen roads and precast walls, RAC provides comprehensive construction solutions with German technology and 35+ years of expertise.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 mb-8 sm:mb-12">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
               <Card key={index} className="service-card border border-border group hover:border-primary/20">
-                <CardContent className="p-8">
-                  <div className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 ${colorClasses[service.color as keyof typeof colorClasses]}`}>
-                    <Icon className="w-8 h-8" />
+                <CardContent className="p-5 sm:p-8">
+                  <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 ${colorClasses[service.color as keyof typeof colorClasses]}`}>
+                    <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
                   </div>
-                  <h3 className="text-2xl font-bold text-foreground mb-4" data-testid={`text-service-overview-${index}-title`}>
+                  <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-3 sm:mb-4" data-testid={`text-service-overview-${index}-title`}>
                     {service.title}
                   </h3>
-                  <p className="text-muted-foreground mb-6" data-testid={`text-service-overview-${index}-description`}>
+                  <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6 leading-relaxed" data-testid={`text-service-overview-${index}-description`}>
                     {service.description}
                   </p>
-                  <ul className="space-y-2 mb-6">
+                  <ul className="space-y-2 mb-4 sm:mb-6">
                     {service.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-center text-sm text-muted-foreground" data-testid={`text-service-overview-${index}-feature-${featureIndex}`}>
-                        <div className="w-1.5 h-1.5 bg-accent rounded-full mr-3"></div>
+                      <li key={featureIndex} className="flex items-center text-xs sm:text-sm text-muted-foreground" data-testid={`text-service-overview-${index}-feature-${featureIndex}`}>
+                        <div className="w-1.5 h-1.5 bg-accent rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
                         {feature}
                       </li>
                     ))}
@@ -101,14 +101,14 @@ export default function ServicesOverview() {
           })}
         </div>
 
-        <div className="text-center">
+        <div className="text-center px-4">
           <Button
             onClick={() => setLocation("/services")}
             data-testid="button-view-all-services"
             size="lg"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 text-lg"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 sm:px-8 h-11 sm:h-12 text-base sm:text-lg w-full sm:w-auto"
           >
-            View All Services <ArrowRight className="ml-2 w-5 h-5" />
+            View All Services <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5" />
           </Button>
         </div>
       </div>

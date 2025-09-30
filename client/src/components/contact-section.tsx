@@ -95,57 +95,57 @@ export default function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-muted/50">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <Badge className="mb-4 px-4 py-2 bg-primary/10 text-primary border-primary/20" data-testid="badge-contact-intro">
+    <section id="contact" className="py-12 sm:py-16 lg:py-20 bg-muted/50">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 sm:mb-16">
+          <Badge className="mb-3 sm:mb-4 px-3 py-1.5 sm:px-4 sm:py-2 bg-primary/10 text-primary border-primary/20 text-xs sm:text-sm" data-testid="badge-contact-intro">
             RAC (Rajiv Aggarwal & Co.)
           </Badge>
-          <h2 className="text-4xl lg:text-6xl font-bold text-foreground mb-6" data-testid="text-contact-title">
+          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-foreground mb-4 sm:mb-6" data-testid="text-contact-title">
             Get In Touch
           </h2>
-          <p className="text-xl text-muted-foreground max-w-4xl mx-auto" data-testid="text-contact-subtitle">
+          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-4xl mx-auto px-4" data-testid="text-contact-subtitle">
             Ready to start your construction project? Contact our experts with 35+ years of experience in concrete products and German technology manufacturing for professional consultation and competitive quotes.
           </p>
         </div>
 
         {/* Company Highlights Banner */}
-        <Card className="bg-gradient-to-r from-primary to-primary/80 text-white border-0 mb-16">
-          <CardContent className="p-8">
-            <div className="grid md:grid-cols-4 gap-6 text-center">
+        <Card className="bg-gradient-to-r from-primary to-primary/80 text-white border-0 mb-10 sm:mb-16">
+          <CardContent className="p-5 sm:p-8">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 text-center">
               <div>
-                <Calendar className="w-12 h-12 text-accent mb-3 mx-auto" />
-                <h4 className="font-bold mb-1" data-testid="text-contact-experience">35+ Years</h4>
-                <p className="text-white/80 text-sm" data-testid="text-contact-experience-desc">Experience Since 1988</p>
+                <Calendar className="w-10 h-10 sm:w-12 sm:h-12 text-accent mb-2 sm:mb-3 mx-auto" />
+                <h4 className="font-bold mb-0.5 sm:mb-1 text-sm sm:text-base" data-testid="text-contact-experience">35+ Years</h4>
+                <p className="text-white/80 text-xs sm:text-sm" data-testid="text-contact-experience-desc">Experience Since 1988</p>
               </div>
               <div>
-                <Award className="w-12 h-12 text-green-300 mb-3 mx-auto" />
-                <h4 className="font-bold mb-1" data-testid="text-contact-iso">ISO Certified</h4>
-                <p className="text-white/80 text-sm" data-testid="text-contact-iso-desc">9001:2015 & 14001:2015</p>
+                <Award className="w-10 h-10 sm:w-12 sm:h-12 text-green-300 mb-2 sm:mb-3 mx-auto" />
+                <h4 className="font-bold mb-0.5 sm:mb-1 text-sm sm:text-base" data-testid="text-contact-iso">ISO Certified</h4>
+                <p className="text-white/80 text-xs sm:text-sm" data-testid="text-contact-iso-desc">9001:2015 & 14001:2015</p>
               </div>
               <div>
-                <Building2 className="w-12 h-12 text-blue-300 mb-3 mx-auto" />
-                <h4 className="font-bold mb-1" data-testid="text-contact-german">German Tech</h4>
-                <p className="text-white/80 text-sm" data-testid="text-contact-german-desc">Apollo Zenith ZN600</p>
+                <Building2 className="w-10 h-10 sm:w-12 sm:h-12 text-blue-300 mb-2 sm:mb-3 mx-auto" />
+                <h4 className="font-bold mb-0.5 sm:mb-1 text-sm sm:text-base" data-testid="text-contact-german">German Tech</h4>
+                <p className="text-white/80 text-xs sm:text-sm" data-testid="text-contact-german-desc">Apollo Zenith ZN600</p>
               </div>
               <div>
-                <Users className="w-12 h-12 text-purple-300 mb-3 mx-auto" />
-                <h4 className="font-bold mb-1" data-testid="text-contact-satisfaction">100%</h4>
-                <p className="text-white/80 text-sm" data-testid="text-contact-satisfaction-desc">Client Satisfaction</p>
+                <Users className="w-10 h-10 sm:w-12 sm:h-12 text-purple-300 mb-2 sm:mb-3 mx-auto" />
+                <h4 className="font-bold mb-0.5 sm:mb-1 text-sm sm:text-base" data-testid="text-contact-satisfaction">100%</h4>
+                <p className="text-white/80 text-xs sm:text-sm" data-testid="text-contact-satisfaction-desc">Client Satisfaction</p>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12">
           {/* Contact Form */}
           <Card className="border border-border">
-            <CardContent className="p-8">
-              <h3 className="text-2xl font-bold text-foreground mb-6" data-testid="text-quote-form-title">
+            <CardContent className="p-5 sm:p-8">
+              <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-5 sm:mb-6" data-testid="text-quote-form-title">
                 Request a Quote
               </h3>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-4">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="fullName" className="block text-sm font-medium text-foreground mb-2">
                       Full Name
@@ -157,7 +157,7 @@ export default function ContactSection() {
                       value={formData.fullName}
                       onChange={(e) => handleInputChange("fullName", e.target.value)}
                       data-testid="input-full-name"
-                      className="w-full"
+                      className="w-full h-11"
                     />
                   </div>
                   <div>
@@ -171,7 +171,7 @@ export default function ContactSection() {
                       value={formData.phone}
                       onChange={(e) => handleInputChange("phone", e.target.value)}
                       data-testid="input-phone"
-                      className="w-full"
+                      className="w-full h-11"
                     />
                   </div>
                 </div>
@@ -186,7 +186,7 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={(e) => handleInputChange("email", e.target.value)}
                     data-testid="input-email"
-                    className="w-full"
+                    className="w-full h-11"
                   />
                 </div>
                 <div>
@@ -194,7 +194,7 @@ export default function ContactSection() {
                     Service Required
                   </Label>
                   <Select value={formData.service} onValueChange={(value) => handleInputChange("service", value)}>
-                    <SelectTrigger data-testid="select-service">
+                    <SelectTrigger data-testid="select-service" className="h-11">
                       <SelectValue placeholder="Select Service" />
                     </SelectTrigger>
                     <SelectContent>
@@ -224,9 +224,9 @@ export default function ContactSection() {
                 <Button
                   type="submit"
                   data-testid="button-submit-quote"
-                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 text-lg"
+                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90 h-11 sm:h-12 text-base sm:text-lg"
                 >
-                  <Send className="mr-2 h-5 w-5" />
+                  <Send className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                   Send Quote Request
                 </Button>
               </form>
@@ -234,10 +234,10 @@ export default function ContactSection() {
           </Card>
 
           {/* Contact Information */}
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             <Card className="border border-border">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold text-foreground mb-6" data-testid="text-contact-info-title">
+              <CardContent className="p-5 sm:p-8">
+                <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-5 sm:mb-6" data-testid="text-contact-info-title">
                   Contact Information
                 </h3>
                 
@@ -253,10 +253,10 @@ export default function ContactSection() {
 
                     return (
                       <Card key={index} className={`border-2 hover:shadow-lg transition-all duration-300 ${colorClasses[info.color as keyof typeof colorClasses]}`}>
-                        <CardContent className="p-6">
-                          <div className="flex items-start space-x-4">
-                            <div className={`w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 ${colorClasses[info.color as keyof typeof colorClasses].replace('border-', 'bg-').replace('/20', '/10').replace('200', '100')}`}>
-                              <Icon className="w-7 h-7" />
+                        <CardContent className="p-4 sm:p-6">
+                          <div className="flex items-start space-x-3 sm:space-x-4">
+                            <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center flex-shrink-0 ${colorClasses[info.color as keyof typeof colorClasses].replace('border-', 'bg-').replace('/20', '/10').replace('200', '100')}`}>
+                              <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
                             </div>
                             <div className="flex-1">
                               <h4 className="font-bold text-foreground mb-2" data-testid={`text-contact-${index}-title`}>
