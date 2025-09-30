@@ -81,7 +81,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section id="home" className="relative pt-16 pb-12 sm:pb-16 min-h-[70vh] sm:min-h-screen flex items-center overflow-hidden">
+    <section id="home" className="relative pt-16 pb-8 sm:pb-12 lg:pb-16 min-h-screen flex items-center overflow-hidden">
       {/* Background Carousel */}
       <div className="absolute inset-0 z-0">
         <Carousel
@@ -118,77 +118,16 @@ export default function HeroSection() {
       <div className="container mx-auto px-4 sm:px-6 relative z-20">
         <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-center">
           <div className="animate-fade-in lg:col-span-2">
-            <div className="bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-12 shadow-2xl content-fade-scale min-h-[500px] sm:min-h-[700px] flex flex-col lg:flex-row gap-6 sm:gap-8 justify-between">
-              {/* Left Content Section */}
-              <div className="flex-1 lg:w-1/2">
-                <div className="flex items-center mb-4 sm:mb-6">
-                  <Badge className="iso-badge px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold bg-accent/90 text-accent-foreground border-0" data-testid="badge-iso-certified">
-                    ISO 9001:2015 & 14001:2015 Certified
-                  </Badge>
-                </div>
-                <div className="flex-1">
-                  <h1 
-                    className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-foreground mb-4 sm:mb-6 leading-tight transition-all duration-700 ease-in-out min-h-[80px] sm:min-h-[120px] flex items-center" 
-                    data-testid="text-hero-title"
-                    key={`title-${current}`}
-                  >
-                    <span>
-                      {currentContent.title}{" "}
-                      <span className="text-accent italic">{currentContent.highlight}</span>
-                    </span>
-                  </h1>
-                  <p 
-                    className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-6 sm:mb-8 leading-relaxed transition-all duration-700 ease-in-out min-h-[80px] sm:min-h-[100px]" 
-                    data-testid="text-hero-description"
-                    key={`description-${current}`}
-                  >
-                    {currentContent.description}
-                  </p>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
-                  <Button
-                    onClick={navigateToContact}
-                    data-testid="button-get-quote"
-                    size="lg"
-                    className="bg-accent text-accent-foreground hover:bg-accent/90 px-6 sm:px-8 h-11 sm:h-12 text-sm sm:text-base shadow-lg w-full sm:w-auto"
-                  >
-                    <Phone className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-                    Get Quote Now
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    data-testid="button-watch-story"
-                    className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-6 sm:px-8 h-11 sm:h-12 text-sm sm:text-base w-full sm:w-auto"
-                  >
-                    <Play className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-                    Watch Our Story
-                  </Button>
-                </div>
-                <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-5 sm:pt-8 border-t border-border">
-                  <div className="text-center" data-testid="stat-experience">
-                    <div className="text-2xl sm:text-3xl font-bold text-accent">35+</div>
-                    <div className="text-muted-foreground text-xs sm:text-sm">Years Experience</div>
-                  </div>
-                  <div className="text-center" data-testid="stat-quality">
-                    <div className="text-2xl sm:text-3xl font-bold text-accent">100%</div>
-                    <div className="text-muted-foreground text-xs sm:text-sm">Quality Assured</div>
-                  </div>
-                  <div className="text-center" data-testid="stat-support">
-                    <div className="text-2xl sm:text-3xl font-bold text-accent">ISO</div>
-                    <div className="text-muted-foreground text-xs sm:text-sm">Certified</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Image Section - Inside the same white box */}
-              <div className="lg:w-1/2 flex items-center">
+            <div className="bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-12 shadow-2xl content-fade-scale flex flex-col lg:flex-row gap-6 sm:gap-8 justify-between">
+              
+              {/* Right Image Section - Shows FIRST on Mobile */}
+              <div className="lg:w-1/2 flex items-center order-1 lg:order-2">
                 <div className="relative w-full">
                   <img
                     src={images[current - 1] || images[0]}
                     alt={`Construction showcase ${current}`}
                     data-testid={`img-hero-right-${current}`}
-                    className="rounded-xl sm:rounded-2xl shadow-lg w-full h-56 sm:h-80 lg:h-96 object-cover transition-all duration-700 ease-in-out"
+                    className="rounded-xl sm:rounded-2xl shadow-lg w-full h-48 sm:h-64 lg:h-96 object-cover transition-all duration-700 ease-in-out"
                     key={`right-image-${current}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-xl sm:rounded-2xl"></div>
@@ -208,6 +147,66 @@ export default function HeroSection() {
                   </div>
                 </div>
               </div>
+
+              {/* Left Content Section - Shows SECOND on Mobile */}
+              <div className="flex-1 lg:w-1/2 order-2 lg:order-1">
+                <div className="flex items-center mb-4 sm:mb-6">
+                  <Badge className="iso-badge px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold bg-accent/90 text-accent-foreground border-0" data-testid="badge-iso-certified">
+                    ISO 9001:2015 & 14001:2015 Certified
+                  </Badge>
+                </div>
+                <div className="flex-1">
+                  <h1 
+                    className="text-xl sm:text-2xl lg:text-4xl xl:text-5xl font-serif font-bold text-foreground mb-3 sm:mb-4 lg:mb-6 leading-tight transition-all duration-700 ease-in-out" 
+                    data-testid="text-hero-title"
+                    key={`title-${current}`}
+                  >
+                    <span>
+                      {currentContent.title}{" "}
+                      <span className="text-accent italic">{currentContent.highlight}</span>
+                    </span>
+                  </h1>
+                  <p 
+                    className="text-xs sm:text-sm lg:text-base xl:text-lg text-muted-foreground mb-4 sm:mb-6 lg:mb-8 leading-relaxed transition-all duration-700 ease-in-out" 
+                    data-testid="text-hero-description"
+                    key={`description-${current}`}
+                  >
+                    {currentContent.description}
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 lg:gap-4 mb-4 sm:mb-6 lg:mb-8">
+                  <Button
+                    onClick={navigateToContact}
+                    data-testid="button-get-quote"
+                    className="bg-accent text-accent-foreground hover:bg-accent/90 px-4 sm:px-6 lg:px-8 h-10 sm:h-11 lg:h-12 text-xs sm:text-sm lg:text-base shadow-lg w-full sm:w-auto"
+                  >
+                    <Phone className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4 lg:h-5 lg:w-5" />
+                    Get Quote Now
+                  </Button>
+                  <Button
+                    variant="outline"
+                    data-testid="button-watch-story"
+                    className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-4 sm:px-6 lg:px-8 h-10 sm:h-11 lg:h-12 text-xs sm:text-sm lg:text-base w-full sm:w-auto"
+                  >
+                    <Play className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4 lg:h-5 lg:w-5" />
+                    Watch Our Story
+                  </Button>
+                </div>
+                <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:gap-4 pt-4 sm:pt-5 lg:pt-8 border-t border-border">
+                  <div className="text-center" data-testid="stat-experience">
+                    <div className="text-lg sm:text-2xl lg:text-3xl font-bold text-accent">35+</div>
+                    <div className="text-muted-foreground text-[10px] sm:text-xs lg:text-sm">Years Experience</div>
+                  </div>
+                  <div className="text-center" data-testid="stat-quality">
+                    <div className="text-lg sm:text-2xl lg:text-3xl font-bold text-accent">100%</div>
+                    <div className="text-muted-foreground text-[10px] sm:text-xs lg:text-sm">Quality Assured</div>
+                  </div>
+                  <div className="text-center" data-testid="stat-support">
+                    <div className="text-lg sm:text-2xl lg:text-3xl font-bold text-accent">ISO</div>
+                    <div className="text-muted-foreground text-[10px] sm:text-xs lg:text-sm">Certified</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -215,12 +214,12 @@ export default function HeroSection() {
       </div>
 
       {/* Centered Bottom Navigation Dots */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30" data-testid="carousel-dots">
-        <div className="flex space-x-3">
+      <div className="absolute bottom-4 sm:bottom-6 lg:bottom-8 left-1/2 transform -translate-x-1/2 z-30" data-testid="carousel-dots">
+        <div className="flex space-x-2 sm:space-x-3">
           {Array.from({ length: count }, (_, index) => (
             <button
               key={index}
-              className={`w-4 h-4 rounded-full transition-all duration-500 border-2 ${
+              className={`w-3 h-3 sm:w-4 sm:h-4 rounded-full transition-all duration-500 border-2 ${
                 index + 1 === current 
                   ? 'bg-accent border-accent scale-125 shadow-lg' 
                   : 'bg-white/30 border-white/50 hover:bg-white/60 hover:border-white/80 hover:scale-110'
